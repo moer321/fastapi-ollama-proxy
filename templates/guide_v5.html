@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic RAG 中文说明</title>
+  <style>
+    :root{
+      --bg:#f4efe8;--panel:#fffdfa;--soft:#f8efe5;--line:#e4d4c4;--text:#201913;--muted:#6e5d52;
+      --brand:#bb6a2c;--brand2:#8f4d1d;--shadow:0 24px 60px rgba(51,31,14,.10)
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(circle at top left,rgba(214,154,93,.22),transparent 24%),linear-gradient(135deg,#f7f2eb 0%,#f0e4d8 44%,#ece1d7 100%)}
+    .wrap{min-height:100vh;padding:18px;display:grid;gap:16px}
+    .hero,.card{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+    .hero{padding:26px 28px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;background:radial-gradient(circle at top right,rgba(255,226,195,.88),transparent 32%),linear-gradient(135deg,rgba(255,250,245,.96),rgba(250,241,233,.90))}
+    .hero h1{margin:0 0 12px;font-size:40px;line-height:1.06;letter-spacing:-.03em}
+    .hero p{margin:0;line-height:1.8}
+    .eyebrow{margin:0 0 8px;color:var(--brand2);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .hero-side{padding:18px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.82);display:grid;gap:12px}
+    .muted,.subtle{color:var(--muted)} .subtle{font-size:14px;line-height:1.7}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    a.btn{border-radius:999px;padding:11px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+    .primary{background:linear-gradient(135deg,var(--brand) 0%,#de8b47 100%);color:#fff;box-shadow:0 16px 32px rgba(187,106,44,.22)}
+    .secondary{background:#fff;border:1px solid var(--line);color:var(--text)}
+    .ghost{background:rgba(187,106,44,.10);border:1px solid rgba(187,106,44,.18);color:var(--brand2)}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .kpi,.card{padding:20px}
+    .kpi{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 28px rgba(33,20,10,.04)}
+    .kpi strong{display:block;font-size:24px;margin-bottom:4px}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{display:grid;gap:14px}
+    h2,h3,p,ul,pre,table{margin:0}
+    h2{font-size:22px}
+    ul{padding-left:20px;line-height:1.8}
+    li+li{margin-top:8px}
+    code,pre{font-family:Consolas,"Courier New",monospace}
+    code{padding:2px 6px;border-radius:8px;background:rgba(0,0,0,.05)}
+    pre{padding:14px 16px;overflow:auto;background:#2e241b;color:#f8efe1;border-radius:16px;font-size:14px;line-height:1.7}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+    th{background:var(--soft)}
+    @media (max-width:1200px){.hero,.grid2,.kpis{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Guide</p>
+        <h1>Agentic RAG 中文说明</h1>
+        <p>这份说明页已经和新版工作台、知识库管理页统一成同一套视觉风格。你可以把它当作当前系统的结构说明、参数参考和汇报提纲。</p>
+      </div>
+      <div class="hero-side">
+        <div class="actions">
+          <a class="btn primary" href="/panel">打开工作台</a>
+          <a class="btn secondary" href="/kb">知识库管理</a>
+          <a class="btn ghost" href="/docs">Swagger</a>
+        </div>
+        <p class="subtle">当前系统包含普通聊天、普通 RAG、Agentic RAG、知识库上传与索引、文档整理视图，以及日志查看能力。</p>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><strong>FastAPI</strong><span class="muted">接口层与页面入口</span></div>
+      <div class="kpi"><strong>Ollama</strong><span class="muted">聊天模型与 embedding 模型</span></div>
+      <div class="kpi"><strong>FAISS</strong><span class="muted">本地向量索引</span></div>
+      <div class="kpi"><strong>Agentic RAG</strong><span class="muted">检索、改写、回答、审查</span></div>
+    </section>
+
+    <section class="grid2">
+      <article class="card">
+        <p class="eyebrow">Architecture</p>
+        <h2>系统在做什么</h2>
+        <pre>浏览器 / 远程服务
+-> FastAPI
+-> 普通聊天 / 普通 RAG / Agentic RAG
+-> Ollama + 本地知识库 + FAISS
+-> 返回答案、来源、计划和 critic 结果</pre>
+        <p class="subtle">它已经不是单纯的模型代理，而是一个本地可运行、可调参、可管理知识库的问答工作台。</p>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Document Flow</p>
+        <h2>文档如何进入知识库</h2>
+        <pre>上传文档
+-> 保存原文
+-> 按内容 hash 去重
+-> 重建索引时按中文标点切块
+-> 每个 chunk 生成 embedding
+-> 存入 FAISS</pre>
+        <p class="subtle">默认 embedding 模型是 <code>bge-m3</code>，它更适合中文和多语言语义检索。</p>
+      </article>
+    </section>
+
+    <article class="card">
+      <p class="eyebrow">Current Features</p>
+      <h2>这一版已经做好的能力</h2>
+      <ul>
+        <li>普通聊天支持连续对话上下文。</li>
+        <li>普通 RAG 支持 query 清洗、混合召回、重排和来源展示。</li>
+        <li>Agentic RAG 支持多轮检索、必要时改写 query、critic 审查和连续对话上下文。</li>
+        <li>上传文档时会按内容 hash 去重，索引重建时也会跳过重复文档。</li>
+        <li>工作台里可以直接查看知识库状态、文档整理视图和 Ollama 实时日志。</li>
+        <li>知识库管理页可以做预览、删除、自动去重和重建索引。</li>
+      </ul>
+    </article>
+
+    <section class="grid2">
+      <article class="card">
+        <p class="eyebrow">RAG</p>
+        <h2>普通 RAG 流程</h2>
+        <pre>用户问题
+-> query 清洗
+-> 混合召回（向量 + 关键词）
+-> reranker 重排
+-> 拼接上下文
+-> 模型回答</pre>
+        <p class="subtle">适合知识库里已经写得比较明确的问题，速度也相对更快。</p>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Agentic</p>
+        <h2>Agentic RAG 流程</h2>
+        <pre>用户问题
+-> query 清洗
+-> 混合召回 + rerank
+-> 判断首轮质量
+-> 必要时 planner 改写 query 再检索
+-> answerer 生成答案
+-> critic 审查
+-> 必要时 revise</pre>
+        <p class="subtle">这一版不只看命中数量，也会结合检索质量和答案是否属于“信息不足”型回答来决定是否继续补检索。</p>
+      </article>
+    </section>
+
+    <article class="card">
+      <p class="eyebrow">API</p>
+      <h2>常用入口</h2>
+      <table>
+        <thead><tr><th>路径</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>/panel</code></td><td>新版全屏工作台。</td></tr>
+          <tr><td><code>/kb</code></td><td>知识库文档管理面板。</td></tr>
+          <tr><td><code>/guide</code></td><td>当前这份说明页。</td></tr>
+          <tr><td><code>/health</code></td><td>检查 FastAPI 和 Ollama 是否正常。</td></tr>
+          <tr><td><code>/api/llm/models</code></td><td>读取 Ollama 已安装模型列表。</td></tr>
+          <tr><td><code>/api/llm/chat</code></td><td>普通聊天接口。</td></tr>
+          <tr><td><code>/rag/upload</code></td><td>上传知识库文档。</td></tr>
+          <tr><td><code>/rag/documents</code></td><td>查看文档列表。</td></tr>
+          <tr><td><code>/rag/rebuild</code></td><td>重建索引。</td></tr>
+          <tr><td><code>/rag/status</code></td><td>查看知识库状态。</td></tr>
+          <tr><td><code>/rag/ask</code></td><td>普通 RAG 问答。</td></tr>
+          <tr><td><code>/agent/rag</code></td><td>Agentic RAG 问答。</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <section class="grid2">
+      <article class="card">
+        <p class="eyebrow">Parameters</p>
+        <h2>工作台参数怎么理解</h2>
+        <ul>
+          <li><code>temperature</code>：控制回答发散程度，知识问答一般建议 <code>0.2 ~ 0.6</code>。</li>
+          <li><code>top_k</code>：每轮检索取回多少候选 chunk，一般 <code>3 ~ 6</code>。</li>
+          <li><code>max_rounds</code>：Agentic RAG 最多做几轮检索，建议先用 <code>2</code>。</li>
+          <li><code>chunk_size</code>：切块大小，中长中文文档一般 <code>400 ~ 800</code>。</li>
+          <li><code>overlap</code>：相邻 chunk 的重叠长度，一般 <code>50 ~ 120</code>。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">Result</p>
+        <h2>结果里的字段怎么看</h2>
+        <ul>
+          <li><code>answer</code>：最终答案。</li>
+          <li><code>search_query</code>：真正拿去检索的 query。</li>
+          <li><code>quality</code>：检索质量摘要。</li>
+          <li><code>sources</code>：来源摘要。</li>
+          <li><code>retrieval_rounds</code>：每轮检索的 query 和命中数。</li>
+          <li><code>plan</code>：本次调用走了哪条执行链路。</li>
+          <li><code>critic</code>：答案审查结果。</li>
+        </ul>
+      </article>
+    </section>
+
+    <article class="card">
+      <p class="eyebrow">Notes</p>
+      <h2>为什么有时检索还不够准</h2>
+      <ul>
+        <li>问题本身很开放，比如小说结局、人物境界、总结类问题。</li>
+        <li>答案被切散在多个 chunk 中，单个片段不完整。</li>
+        <li>知识库里虽然提到了人物，但没有直接写出你问的那个结论。</li>
+        <li>当前 reranker 还是轻量规则版，不是更强的 cross-encoder。</li>
+      </ul>
+      <p class="subtle">如果后面继续升级，最值得投入的方向依然是更强的 reranker、知识图谱，以及更适合中文长文本的切块策略。</p>
+    </article>
+  </div>
+</body>
+</html>
